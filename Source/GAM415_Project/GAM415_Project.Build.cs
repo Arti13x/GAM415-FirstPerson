@@ -19,7 +19,8 @@ public class GAM415_Project : ModuleRules
 			"GameplayStateTreeModule",
 			"UMG",
 			"Slate",
-            "Niagara"
+            "Niagara",
+            "ProceduralMeshComponent"
         });
 
 		PrivateDependencyModuleNames.AddRange(new string[] { });

@@ -16,6 +16,7 @@
 #include "TimerManager.h"
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraComponent.h"
+#include "PerlinProcTerrain.h"
 
 AShooterProjectile::AShooterProjectile()
 {
@@ -190,7 +191,16 @@ void AShooterProjectile::ProcessHit(AActor* HitActor, UPrimitiveComponent* HitCo
 
 			MatInstance->SetVectorParameterValue("Color", randColor);
 			MatInstance->SetScalarParameterValue("Frame", frameNum);
+
 		}
+
+		APerlinProcTerrain* procTerrain = Cast<APerlinProcTerrain>(HitActor);
+
+		if (procTerrain)
+		{
+			procTerrain->AlterMesh(HitLocation);
+		}
+
 	}
 
 }

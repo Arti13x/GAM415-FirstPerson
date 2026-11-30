@@ -52,6 +52,9 @@ protected:
 public:
 	AGAM415_ProjectCharacter();
 
+	UPROPERTY(EditAnywhere)
+	bool isTeleporting;
+
 protected:
 
 	/** Called from Input Actions for movement input */

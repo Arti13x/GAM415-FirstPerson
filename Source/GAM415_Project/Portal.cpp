@@ -18,7 +18,7 @@ APortal::APortal()
 
 	RootComponent = boxComp;
 	mesh->SetupAttachment(boxComp);
-	sceneCapture->SetupAttachment(mesh);
+	sceneCapture->SetupAttachment(RootComponent);
 	arrowComp->SetupAttachment(RootComponent);
 
 	mesh->SetCollisionResponseToAllChannels(ECollisionResponse::ECR_Ignore);
@@ -44,6 +44,11 @@ void APortal::BeginPlay()
 void APortal::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+
+	if (OtherPortal)
+	{
+		UpdatePortals();
+	}
 
 }
 
